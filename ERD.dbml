@@ -1,0 +1,56 @@
+Table users {
+  id integer [primary key, increment]
+  email varchar
+  password varchar
+  first_name varchar
+  last_name varchar
+  phone_number varchar
+  profile_image_url varchar 
+  role_title varchar 
+  role_type varchar
+  team_id integer [null] 
+  location_id integer [null]
+}
+
+Table teams {
+  id integer [primary key, increment]
+  team_name varchar 
+}
+
+Table locations {
+  id integer [primary key, increment]
+  city varchar
+  state varchar
+}
+
+
+Table team_locations {
+  id integer [primary key, increment]
+  team_id integer [ref: > teams.id]
+  location_id integer [ref: > locations.id]
+}
+
+Table equipment {
+  id integer [primary key, increment]
+  brand_name varchar
+  model varchar
+  equipment_type varchar
+  assigned_to_id integer [null]
+}
+
+Table requests {
+  id integer [primary key, increment]
+  equipment_type varchar 
+  brand_name varchar
+  model varchar
+  reason_for_request text
+  status varchar
+  requester_id integer
+  date_submitted date
+}
+
+
+Ref: teams.id < users.team_id 
+Ref: locations.id < users.location_id
+Ref: users.id < equipment.assigned_to_id 
+Ref: users.id < requests.requester_id

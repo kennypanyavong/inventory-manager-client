@@ -1,0 +1,51 @@
+{
+  "version": "2.0.0",
+  "darkMode": true,
+  "gridEnabling": false,
+  "currentViewName": null,
+  "defaultView": {
+    "detailLevel": "All",
+    "tablePositions": [
+      {
+        "name": "users",
+        "schemaName": "public",
+        "x": 469.62744140625,
+        "y": 12
+      },
+      {
+        "name": "teams",
+        "schemaName": "public",
+        "x": 95.5256127266339,
+        "y": 229.67280892395513
+      },
+      {
+        "name": "locations",
+        "schemaName": "public",
+        "x": 496.94184199816834,
+        "y": 712.5248042932486
+      },
+      {
+        "name": "team_locations",
+        "schemaName": "public",
+        "x": 145.64930719385163,
+        "y": 516.2449890903407
+      },
+      {
+        "name": "equipment",
+        "schemaName": "public",
+        "x": 902.16484259845,
+        "y": -215.79712561809242
+      },
+      {
+        "name": "requests",
+        "schemaName": "public",
+        "x": 906.3833078876742,
+        "y": 180.81716925672742
+      }
+    ],
+    "tableGroupCollapseStates": [],
+    "stickyNoteLayouts": [],
+    "referencePaths": []
+  },
+  "views": {}
+}
