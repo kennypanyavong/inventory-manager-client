@@ -1,13 +1,19 @@
-Table users {
+Table auth_user {
   id integer [primary key, increment]
   email varchar
   password varchar
+  is_staff boolean
+  is_active boolean
+}
+
+Table employees {
+  id integer [primary key, increment]
+  user_id integer 
   first_name varchar
   last_name varchar
   phone_number varchar
   profile_image_url varchar 
   role_title varchar 
-  role_type varchar
   team_id integer [null] 
   location_id integer [null]
 }
@@ -15,23 +21,26 @@ Table users {
 Table teams {
   id integer [primary key, increment]
   team_name varchar 
+  manager_id integer
 }
 
 Table locations {
   id integer [primary key, increment]
   city varchar
   state varchar
+  manager_id integer 
 }
 
 
 Table team_locations {
   id integer [primary key, increment]
-  team_id integer [ref: > teams.id]
-  location_id integer [ref: > locations.id]
+  team_id integer 
+  location_id integer 
 }
 
 Table equipment {
   id integer [primary key, increment]
+  manager_id integer 
   brand_name varchar
   model varchar
   equipment_type varchar
@@ -50,7 +59,25 @@ Table requests {
 }
 
 
-Ref: teams.id < users.team_id 
-Ref: locations.id < users.location_id
-Ref: users.id < equipment.assigned_to_id 
-Ref: users.id < requests.requester_id
+
+
+
+Ref: "auth_user"."id" - "employees"."user_id"
+
+Ref: "auth_user"."id" < "teams"."manager_id"
+
+Ref: "auth_user"."id" < "locations"."manager_id"
+
+Ref: "auth_user"."id" < "equipment"."manager_id"
+
+Ref: "teams"."id" < "team_locations"."team_id"
+
+Ref: "locations"."id" < "team_locations"."location_id"
+
+Ref: "teams"."id" < "employees"."team_id"
+
+Ref: "locations"."id" < "employees"."location_id"
+
+Ref: "employees"."id" < "equipment"."assigned_to_id"
+
+Ref: "employees"."id" < "requests"."requester_id"

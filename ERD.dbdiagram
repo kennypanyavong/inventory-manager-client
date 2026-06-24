@@ -7,45 +7,142 @@
     "detailLevel": "All",
     "tablePositions": [
       {
-        "name": "users",
-        "schemaName": "public",
-        "x": 469.62744140625,
-        "y": 12
-      },
-      {
         "name": "teams",
         "schemaName": "public",
-        "x": 95.5256127266339,
-        "y": 229.67280892395513
+        "x": 695.4632720376017,
+        "y": -571.6151033082049
       },
       {
         "name": "locations",
         "schemaName": "public",
-        "x": 496.94184199816834,
-        "y": 712.5248042932486
+        "x": 1038,
+        "y": -185.4751957067515
       },
       {
         "name": "team_locations",
         "schemaName": "public",
-        "x": 145.64930719385163,
-        "y": 516.2449890903407
+        "x": 1118.6493071938517,
+        "y": 135.24498909034082
       },
       {
         "name": "equipment",
         "schemaName": "public",
-        "x": 902.16484259845,
-        "y": -215.79712561809242
+        "x": -149.83515740155008,
+        "y": -319.7971256180924
       },
       {
         "name": "requests",
         "schemaName": "public",
-        "x": 906.3833078876742,
-        "y": 180.81716925672742
+        "x": -124.61669211232584,
+        "y": 21.817169256727425
+      },
+      {
+        "name": "auth_user",
+        "schemaName": "public",
+        "x": 470,
+        "y": -437
+      },
+      {
+        "name": "employees",
+        "schemaName": "public",
+        "x": 457,
+        "y": 26
       }
     ],
     "tableGroupCollapseStates": [],
     "stickyNoteLayouts": [],
-    "referencePaths": []
+    "referencePaths": [
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "teams",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "team_id"
+        ],
+        "secondTableName": "team_locations",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "locations",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "location_id"
+        ],
+        "secondTableName": "team_locations",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "teams",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "team_id"
+        ],
+        "secondTableName": "users",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "locations",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "location_id"
+        ],
+        "secondTableName": "users",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "users",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "assigned_to_id"
+        ],
+        "secondTableName": "equipment",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id"
+        ],
+        "firstTableName": "users",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "requester_id"
+        ],
+        "secondTableName": "requests",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      }
+    ]
   },
   "views": {}
 }
