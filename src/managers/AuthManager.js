@@ -22,3 +22,7 @@ export const registerUser = (newUser) => {
     body: JSON.stringify(newUser)
   }).then(res => res.json())
 }
+
+export const getManagers = () => {
+  return fetch("http://localhost:8000/employees?is_manager=true").then(res => res.json())
+}
