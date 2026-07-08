@@ -1,18 +1,25 @@
-import React from 'react';
-import { Button, Container, Alert } from 'reactstrap';
+import { useState } from "react"
+import { BrowserRouter } from "react-router-dom"
+import { ApplicationViews } from "./views/ApplicationViews"
+
 
 function App() {
+  const [token, setTokenState] = useState(localStorage.getItem("auth_token") || null)
+  
+  const setToken = (newToken) => {
+    if (newToken) {
+      localStorage.setItem("auth_token", newToken)
+    } else {
+      localStorage.removeItem("auth_token")
+      localStorage.removeItem("user_id")
+    }
+    setTokenState(newToken)
+  }
   return (
-    <Container className="mt-5 text-center">
-      <Alert color="success">
-        <i className="bi bi-check-circle-fill me-2"></i>
-        Reactstrap and Bootstrap Icons are successfully installed!
-      </Alert>
-      <Button color="primary" size="lg" className="mt-3">
-        Test Reactstrap Button
-      </Button>
-    </Container>
-  );
+    <BrowserRouter>
+      <ApplicationViews token={token} setToken={setToken} />
+    </BrowserRouter>
+  )
 }
 
-export default App;
+export default App
