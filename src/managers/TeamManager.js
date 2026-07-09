@@ -26,3 +26,14 @@ export const createTeam = (newTeam) => {
         body: JSON.stringify(newTeam)
     }).then(res => res.json())
 }
+
+export const updateTeam = (teamId, updatedTeamDetails) => {
+    return fetch(`${API_URL}/teams/${teamId}`, {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Token ${localStorage.getItem("auth_token")}`
+        },
+        body: JSON.stringify(updatedTeamDetails)
+    })
+}
