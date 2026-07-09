@@ -8,6 +8,14 @@ export const getMyTeams = () => {
     }).then(res => res.json())
 }
 
+export const getTeamById = (teamId) => {
+    return fetch(`${API_URL}/teams/${teamId}`, {
+        headers: {
+            "Authorization": `Token ${localStorage.getItem("auth_token")}`
+        }
+    }).then(res => res.json())
+}
+
 export const createTeam = (newTeam) => {
     return fetch(`${API_URL}/teams`, {
         method: "POST",
