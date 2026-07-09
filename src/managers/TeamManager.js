@@ -1,0 +1,20 @@
+const API_URL = "http://localhost:8000"
+
+export const getMyTeams = () => {
+    return fetch(`${API_URL}/teams`, {
+        headers: {
+            "Authorization": `Token ${localStorage.getItem("auth_token")}`
+        },
+    }).then(res => res.json())
+}
+
+export const createTeam = (newTeam) => {
+    return fetch(`${API_URL}/teams`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Token ${localStorage.getItem("auth_token")}`
+        },
+        body: JSON.stringify(newTeam)
+    }).then(res => res.json())
+}
