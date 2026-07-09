@@ -4,6 +4,7 @@ import { Authorized } from "./Authorized"
 import { Register } from "../components/auth/Register"
 import { AddLocationForm } from "../components/location/AddLocationForm"
 import { LocationList } from "../components/location/LocationList"
+import { CreateTeamForm } from "../components/team/AddTeamForm"
 
 
 
@@ -16,6 +17,7 @@ export const ApplicationViews = ({ token, setToken}) => {
             <Route element={<Authorized token={token} />}>
                 <Route path="/manage_locations" element={<LocationList />} />
                 <Route path="/manage_locations/add" element={<AddLocationForm />} />
+                <Route path="/create_team" element={<CreateTeamForm />} />
                 
             </Route>
         </Routes>
