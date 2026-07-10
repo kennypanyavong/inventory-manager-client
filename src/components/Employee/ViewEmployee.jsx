@@ -56,7 +56,7 @@ export const ViewEmployeeDetails = () => {
         })
     }
 
-     if (isLoading) {
+    if (isLoading) {
         return (
             <Container className="d-flex justify-content-center align-items-center min-vh-100">
                 <Spinner color="primary" />
@@ -128,7 +128,7 @@ export const ViewEmployeeDetails = () => {
                                 className="border border-secondary px-4"
                                 onClick={() => navigate(`/edit_employee/${employee.id}`)}
                             >
-                                Edit Details
+                                Edit Team
                             </Button>
                         </div>
                     )}
