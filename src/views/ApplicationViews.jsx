@@ -12,13 +12,13 @@ import { ViewEmployeeDetails } from "../components/Employee/ViewEmployee"
 
 
 
-export const ApplicationViews = ({ token, setToken}) => {
+export const ApplicationViews = ({ token, setToken }) => {
     return (
         <Routes>
             <Route path="/login" element={<Login setToken={setToken} />} />
             <Route path="/register" element={<Register setToken={setToken} />} />
 
-            <Route element={<Authorized token={token} />}>
+            <Route element={<Authorized token={token} setToken={setToken} />}>
                 <Route path="/" element={<Home />} />
                 <Route path="/manage_locations" element={<LocationList />} />
                 <Route path="/manage_locations/add" element={<AddLocationForm />} />
