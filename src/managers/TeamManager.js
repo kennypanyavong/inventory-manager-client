@@ -37,3 +37,11 @@ export const updateTeam = (teamId, updatedTeamDetails) => {
         body: JSON.stringify(updatedTeamDetails)
     })
 }
+export const deleteTeam = (teamId) => {
+    return fetch(`${API_URL}/teams/${teamId}`, {
+        method: "DELETE",
+        headers: {
+            "Authorization": `Token ${localStorage.getItem("auth_token")}`
+        }
+    })
+}
