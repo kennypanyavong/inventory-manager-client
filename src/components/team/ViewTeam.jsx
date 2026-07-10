@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react"
 import { useNavigate, useParams } from "react-router-dom"
-import { getTeamById } from "../../managers/TeamManager"
-import { Button, Container, Spinner, Card, CardBody, Col, Row} from "reactstrap"
+import { deleteTeam, getTeamById } from "../../managers/TeamManager"
+import { Button, Container, Spinner, Card, CardBody, Col, Row, Alert} from "reactstrap"
 
 export const ViewTeam = () => {
     const { teamId } = useParams()
     const [team, setTeam] = useState(null)
     const [isLoading, setIsLoading] = useState(true)
+    const [errorMessage, setErrorMessage] =useState("")
     const navigate = useNavigate()
 
     useEffect(() => {
@@ -39,22 +40,60 @@ export const ViewTeam = () => {
         )
     }
 
+    const currentUserId = parseInt(localStorage.getItem("user_id"))
+    const isTeamManager = team.manager === currentUserId
+
+    const handleDeleteTeam = () => {
+        if (window.confirm(`Are you sure you want to delete "${team.team_name}"?`)) {
+            deleteTeam(team.id).then(res => {
+                if (res.ok) {
+                    navigate("/")
+                } else {
+                    setErrorMessage("Could not delete this team.")
+                }
+            })
+            .catch(() => setErrorMessage("An error occurred while deleting."))
+        }
+    }
+
     return (
         <Container className="my-5 pt-4">
+            {errorMessage && (
+                <Row className="justify-content-center mb-3">
+                    <Col md="8" lg="6">
+                        <Alert color="danger" className="text-center py-2 small" toggle={() => setErrorMessage("")}>
+                            {errorMessage}
+                        </Alert>
+                    </Col>
+                </Row>
+            )}
             <Row className="justify-content-center">
                 <Col md="8" lg="6">
                     <Card className="shadow border border-light-subtle rounded-4 p-4 text-center">
                         <CardBody>
                             <div className="d-flex justify-content-center align-items-center gap-2 mb-4">
                                 <h1 className="fw-bold m-0">{team.team_name}</h1>
-                                <Button 
-                                    color="link" 
-                                    className="p-0 text-muted fs-4 text-decoration-none hover-primary"
-                                    onClick={() => navigate(`/edit_team/${team.id}`)}
-                                    aria-label="Edit team configurations"
-                                >
-                                    Edit
-                                </Button>
+                                {isTeamManager ? (
+                                    <div className="d-flex gap-3 align-items-center">
+                                        <Button 
+                                            color="link" 
+                                            className="p-0 text-muted fs-6 text-decoration-none"
+                                            onClick={() => navigate(`/edit_team/${team.id}`)}
+                                        >
+                                            Edit
+                                        </Button>
+                                        <span className="text-secondary">|</span>
+                                        <Button 
+                                            color="link" 
+                                            className="p-0 text-danger fs-6 text-decoration-none fw-medium"
+                                            onClick={handleDeleteTeam}
+                                        >
+                                            Delete Team
+                                        </Button>
+                                    </div>
+                                ) : (
+                                    <small className="text-muted italic">Read-Only View (Managed by another Admin)</small>
+                                )}
                             </div>
 
                             <div className="mb-5">

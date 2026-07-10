@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
-import { Link, useNavigate, useParams } from "react-router-dom"
+import { useNavigate, useParams } from "react-router-dom"
 import { deleteEquipmentFromEmployee, getEmployeeById } from "../../managers/EmployeeManager"
-import { Button, Container, Spinner, Card, CardBody, Col, Row, Alert, Modal, ModalHeader, ModalBody, ModalFooter} from "reactstrap"
+import { Button, Container, Spinner, Col, Row, Alert, Modal, ModalHeader, ModalBody, ModalFooter} from "reactstrap"
 
 export const ViewEmployeeDetails = () => {
     const { employeeId } = useParams()
