@@ -8,6 +8,7 @@ import { CreateTeamForm } from "../components/team/AddTeamForm"
 import { Home } from "../components/Home"
 import { ViewTeam } from "../components/team/ViewTeam"
 import { EditTeamForm } from "../components/team/EditTeamForm"
+import { ViewEmployeeDetails } from "../components/Employee/ViewEmployee"
 
 
 
@@ -24,6 +25,7 @@ export const ApplicationViews = ({ token, setToken}) => {
                 <Route path="/create_team" element={<CreateTeamForm />} />
                 <Route path="/view_team/:teamId" element={<ViewTeam />} />
                 <Route path="/edit_team/:teamId" element={<EditTeamForm />} />
+                <Route path="/employees/:employeeId" element={<ViewEmployeeDetails />} />
                 
             </Route>
         </Routes>

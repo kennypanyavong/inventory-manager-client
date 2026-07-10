@@ -19,7 +19,6 @@ export const Login = ({ setToken }) => {
             password: password.current.value
         }
         loginUser(user).then(res => {
-            console.log("Login response:", res)
             if (res.token) {
                 setToken(res.token)
                 localStorage.setItem("auth_token", res.token)
