@@ -155,7 +155,6 @@ export const ViewEmployeeDetails = () => {
                     <div className="d-flex flex-wrap justify-content-center gap-4 align-items-center my-4">
                         {(employee.assigned_equipment || []).map((equipment) => (
                             <div key={equipment.id} className="d-flex align-items-center gap-2 fs-5 bg-light p-2 rounded border">
-                                <span>💻</span> 
                                 <span>{equipment.name}</span>
                                 <Button 
                                     color="link" 
@@ -188,7 +187,6 @@ export const ViewEmployeeDetails = () => {
                 </ModalHeader>
                 <ModalBody className="text-center py-4 text-secondary">
                     Are you sure you want to remove <strong className="text-dark">"{equipmentToDelete?.name}"</strong> from this employee?<br/>
-                    {/* <small className="text-danger d-block mt-2 fw-semibold">This hardware asset will return to general inventory.</small> */}
                 </ModalBody>
                 <ModalFooter className="border-0 d-flex justify-content-center gap-3 pb-4">
                     <Button 
