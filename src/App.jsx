@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { BrowserRouter } from "react-router-dom"
 import { ApplicationViews } from "./views/ApplicationViews"
+import { NavBar } from "./components/nav/navbar"
 
 
 function App() {
@@ -17,7 +18,10 @@ function App() {
   }
   return (
     <BrowserRouter>
-      <ApplicationViews token={token} setToken={setToken} />
+      <NavBar token={token} setToken={setToken} />
+      <div className="main-content-wrapper pt-5 mt-3">
+        <ApplicationViews token={token} setToken={setToken} />
+      </div>
     </BrowserRouter>
   )
 }

@@ -26,6 +26,8 @@ export const ApplicationViews = ({ token, setToken}) => {
                 <Route path="/view_team/:teamId" element={<ViewTeam />} />
                 <Route path="/edit_team/:teamId" element={<EditTeamForm />} />
                 <Route path="/employees/:employeeId" element={<ViewEmployeeDetails />} />
+                <Route path="/edit_employee/:employeeId" element={<></>} />
+                <Route path="/add_equipment" element={<></>} />
                 
             </Route>
         </Routes>
