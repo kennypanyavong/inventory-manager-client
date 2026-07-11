@@ -1,4 +1,4 @@
-install dependancies
+install dependencies
 
 npm install
 
