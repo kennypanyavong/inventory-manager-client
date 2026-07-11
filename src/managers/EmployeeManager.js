@@ -23,3 +23,11 @@ export const deleteEquipmentFromEmployee = (employeeId, equipmentId) => {
         body: JSON.stringify({ equipment_id: equipmentId })
     })
 }
+
+export const getAllEmployees = () => {
+    return fetch(`${API_URL}/employees`, {
+        headers: {
+            "Authorization": `Token ${localStorage.getItem("auth_token")}`
+        }
+    }).then(res => res.json())
+}
