@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react"
 import { useNavigate, useParams } from "react-router-dom"
-import { deleteEquipmentFromEmployee, getEmployeeById } from "../../managers/EmployeeManager"
+import { getEmployeeById } from "../../managers/EmployeeManager"
 import { Button, Container, Spinner, Col, Row, Alert, Modal, ModalHeader, ModalBody, ModalFooter} from "reactstrap"
+import { deleteEquipment } from "../../managers/EquipmentManager"
 
 export const ViewEmployeeDetails = () => {
     const { employeeId } = useParams()
@@ -41,7 +42,7 @@ export const ViewEmployeeDetails = () => {
     const handleConfirmDelete = () => {
         if (!equipmentToDelete) return
 
-        deleteEquipmentFromEmployee(employeeId, equipmentToDelete.id).then(res => {
+        deleteEquipment(employeeId, equipmentToDelete.id).then(res => {
             if (res && res.ok) {
                 toggleModal()
                 fetchEmployeeDetails()
@@ -146,65 +147,73 @@ export const ViewEmployeeDetails = () => {
                     </Col>
                 </Row>
             )}
-            
-            <Row className="justify-content-center text-center">
-                <Col md="10">
-                    <div className="p-3 border rounded bg-white shadow-sm fs-4 mb-4 mx-auto" style={{ maxWidth: '600px' }}>
-                        Assigned Equipment
-                    </div>
-                    <div className="d-flex flex-wrap justify-content-center gap-4 align-items-center my-4">
-                        {(employee.assigned_equipment || []).map((equipment) => (
-                            <div key={equipment.id} className="d-flex align-items-center gap-2 fs-5 bg-light p-2 rounded border">
-                                <span>{equipment.name}</span>
-                                <Button 
-                                    color="link" 
-                                    className="p-0 text-danger text-decoration-none fw-bold ms-1"
-                                    onClick={() => triggerDeleteModal(equipment)}
-                                >
-                                    &times;
-                                </Button>
+            {canEdit && (
+                <>
+                    <Row className="justify-content-center text-center">
+                        <Col md="10">
+                            <div className="p-3 border rounded bg-white shadow-sm fs-4 mb-4 mx-auto" style={{ maxWidth: '600px' }}>
+                                Assigned Equipment
                             </div>
-                        ))}
-                        
-                        {(!employee.assigned_equipment || employee.assigned_equipment.length === 0) && (
-                            <div className="text-muted italic">Nothing assigned to this employee.</div>
-                        )}
-                    </div>
+                            <div className="d-flex flex-wrap justify-content-center gap-4 align-items-center my-4">
+                                {(employee.assigned_equipment || []).map((equipment) => (
+                                    <div key={equipment.id} className="d-flex align-items-center gap-2 fs-5 bg-light p-2 rounded border">
+                                        <span>
+                                            {equipment.brand || equipment.brand_name || ""} {equipment.model || ""} 
+                                            <small className="text-muted ms-1">
+                                                ({equipment.equipment_type_name || "Asset"})
+                                            </small>
+                                        </span>
+                                        <Button 
+                                            color="link" 
+                                            className="p-0 text-danger text-decoration-none fw-bold ms-1"
+                                            onClick={() => triggerDeleteModal(equipment)}
+                                        >
+                                            &times;
+                                        </Button>
+                                    </div>
+                                ))}
+                                
+                                {(!employee.assigned_equipment || employee.assigned_equipment.length === 0) && (
+                                    <div className="text-muted italic">Nothing assigned to this employee.</div>
+                                )}
+                            </div>
 
-                    <Button 
-                        color="light" 
-                        className="border border-secondary px-4 mt-2"
-                        onClick={() => navigate(`/add_equipment/${employee.id}`)}
-                    >
-                        Add Equipment
-                    </Button>
-                </Col>
-            </Row>
+                            <Button 
+                                color="light" 
+                                className="border border-secondary px-4 mt-2"
+                                onClick={() => navigate(`/add_equipment/${employee.id}`)}
+                            >
+                                Add Equipment
+                            </Button>
+                        </Col>
+                    </Row>
 
-            <Modal isOpen={modalOpen} toggle={toggleModal} centered className="border-0">
-                <ModalHeader toggle={toggleModal} className="border-0 pb-0 fw-bold fs-4 text-center d-block w-100">
-                    Confirm Removal
-                </ModalHeader>
-                <ModalBody className="text-center py-4 text-secondary">
-                    Are you sure you want to remove <strong className="text-dark">"{equipmentToDelete?.name}"</strong> from this employee?<br/>
-                </ModalBody>
-                <ModalFooter className="border-0 d-flex justify-content-center gap-3 pb-4">
-                    <Button 
-                        color="outline-secondary" 
-                        onClick={toggleModal}
-                        className="rounded-pill px-4"
-                    >
-                        Cancel
-                    </Button>
-                    <Button 
-                        color="danger" 
-                        onClick={handleConfirmDelete}
-                        className="rounded-pill px-4 text-white"
-                    >
-                        Yes, Remove Equipment
-                    </Button>
-                </ModalFooter>
-            </Modal>
+                    <Modal isOpen={modalOpen} toggle={toggleModal} centered className="border-0">
+                        <ModalHeader toggle={toggleModal} className="border-0 pb-0 fw-bold fs-4 text-center d-block w-100">
+                            Confirm Removal
+                        </ModalHeader>
+                        <ModalBody className="text-center py-4 text-secondary">
+                            Are you sure you want to remove <strong className="text-dark">"{equipmentToDelete?.brand || equipmentToDelete?.brand_name} {equipmentToDelete?.model}"</strong> from this employee?<br/>
+                        </ModalBody>
+                        <ModalFooter className="border-0 d-flex justify-content-center gap-3 pb-4">
+                            <Button 
+                                color="outline-secondary" 
+                                onClick={toggleModal}
+                                className="rounded-pill px-4"
+                            >
+                                Cancel
+                            </Button>
+                            <Button 
+                                color="danger" 
+                                onClick={handleConfirmDelete}
+                                className="rounded-pill px-4 text-white"
+                            >
+                                Yes, Remove Equipment
+                            </Button>
+                        </ModalFooter>
+                    </Modal>
+                </>
+            )}
         </Container>
     )
 }

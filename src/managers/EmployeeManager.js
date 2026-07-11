@@ -9,8 +9,15 @@ export const getEmployeeById = (employeeId) => {
     }).then(res => res.json())
 }
 
-export const updateEmployee = () => {
-    
+export const updateEmployee = (employeeId, updatedTeamId) => {
+    return fetch(`${API_URL}/employees/${employeeId}`, {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Token ${localStorage.getItem("auth_token")}`
+        },
+        body: JSON.stringify(updatedTeamId)
+    })
 }
 
 export const deleteEquipmentFromEmployee = (employeeId, equipmentId) => {

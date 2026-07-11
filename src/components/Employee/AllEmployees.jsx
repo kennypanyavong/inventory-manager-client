@@ -44,11 +44,11 @@ export const EmployeeList = () => {
 
                                         <div className="mb-3">
                                             <img 
-                                                src={employee.profile_image_url || "https://via.placeholder.com/150"} 
+                                                src={employee.profile_image_url} 
                                                 alt={`${employee.first_name}'s profile avatar`}
                                                 className="rounded-circle border shadow-sm object-fit-cover"
                                                 style={{ width: "90px", height: "90px" }}
-                                                onError={(e) => { e.target.src = "https://via.placeholder.com/150" }}
+                                                onError={(e) => { e.target.style.display = "none" }}
                                             />
                                         </div>
                                         
