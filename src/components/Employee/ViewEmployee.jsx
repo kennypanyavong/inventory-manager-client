@@ -42,13 +42,13 @@ export const ViewEmployeeDetails = () => {
     const handleConfirmDelete = () => {
         if (!equipmentToDelete) return
 
-        deleteEquipment(employeeId, equipmentToDelete.id).then(res => {
+        deleteEquipment(equipmentToDelete.id).then(res => {
             if (res && res.ok) {
                 toggleModal()
                 fetchEmployeeDetails()
             } else {
                 toggleModal()
-                setErrorMessage(`Could not delete "${equipmentToDelete.name}".`)
+                setErrorMessage(`Could not delete "${equipmentToDelete.brand_name} ${equipmentToDelete.model} ".`)
             }
         })
         .catch(() => {
