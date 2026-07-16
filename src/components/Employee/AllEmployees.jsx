@@ -59,13 +59,16 @@ export const EmployeeList = () => {
                                         <CardSubtitle className="mb-3 text-muted small text-uppercase tracking-wide fw-semibold">
                                             {employee.role_title || "Staff Member"}
                                         </CardSubtitle>
-                                        
-                                        <div className="bg-light-subtle rounded-3 py-2 px-3 mb-4 border border-secondary-subtle">
-                                            <span className="text-secondary d-block small fw-bold text-uppercase tracking-wider">Assigned Team</span>
-                                            <span className={`fw-semibold ${employee.team ? 'text-primary' : 'text-danger italic'}`}>
-                                                {teamName}
-                                            </span>
-                                        </div>
+                                        {!employee.is_manager ? (
+                                            <div className="bg-light-subtle rounded-3 py-2 px-3 mb-4 border border-secondary-subtle">
+                                                <span className="text-secondary d-block small fw-bold text-uppercase tracking-wider">Assigned Team</span>
+                                                <span className={`fw-semibold ${employee.team ? 'text-primary' : 'text-danger italic'}`}>
+                                                    {teamName}
+                                                </span>
+                                            </div>
+                                        ) : (
+                                            <div style={{ height: "66px" }} className="mb-4" />
+                                        )}
                                     </div>
 
                                     <Button 
