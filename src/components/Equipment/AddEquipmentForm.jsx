@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react"
-import { useNavigate, useSearchParams } from "react-router-dom"
+import { useNavigate, useParams } from "react-router-dom"
 import { createEquipment, getEquipmentTypes } from "../../managers/EquipmentManager"
 import { getAllEmployees } from "../../managers/EmployeeManager"
 import { Alert, Button, Card, CardBody, Col, Container, Form, FormGroup, Input, Label, Row, Spinner } from "reactstrap"
 
 export const EquipmentForm = () => {
-    const [searchParams] = useSearchParams()
+    const {employeeId} = useParams()
     const navigate = useNavigate()
 
-    const urlEmployeeId = searchParams.get("employeeId")
+    // const urlEmployeeId = searchParams.get("employeeId")
 
     const [myEmployees, setMyEmployees] = useState([])
     const [types, setTypes] = useState([])
@@ -29,8 +29,8 @@ export const EquipmentForm = () => {
             const managedStaff = employeesData.filter(emp => emp.manager === currentManagerId)
             setMyEmployees(managedStaff)
 
-            if (urlEmployeeId) {
-                setFormData(prev => ({ ...prev, employee: urlEmployeeId }))
+            if (employeeId) {
+                setFormData(prev => ({ ...prev, employee: employeeId }))
             }
 
             setIsLoading(false)
@@ -40,7 +40,7 @@ export const EquipmentForm = () => {
             console.error("Error with equipment form.", err)
             setIsLoading(false)
         })
-    }, [urlEmployeeId])
+    }, [employeeId])
 
     const handleInputChange = (e) => {
         const { name, value } = e.target
@@ -94,7 +94,7 @@ export const EquipmentForm = () => {
                             {errorMessage && <Alert color="danger" className="py-2 small text-center">{errorMessage}</Alert>}
                             
                             <Form onSubmit={handleSave}>
-                                {!urlEmployeeId && (
+                                {!employeeId && (
                                     <FormGroup className="mb-4">
                                         <Label for="employee" className="fw-semibold text-secondary">Assign To:</Label>
                                         <Input
